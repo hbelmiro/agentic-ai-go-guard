@@ -12,6 +12,9 @@ updates:
     directory: /.dagger/modules/ci
     schedule:
       interval: daily
+    ignore:
+      # dagger.io/dagger updates require manual codegen (dagger generate -y)
+      - dependency-name: dagger.io/dagger
     groups:
       dagger-deps:
         patterns:

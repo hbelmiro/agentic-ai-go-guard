@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: dagger/dagger-for-github@v8.4.1
         with:
-          version: v1.0.0-beta.32
+          version: v1.0.0-beta.34
           call: ci test
 
   lint:
@@ -29,7 +29,7 @@ jobs:
           fetch-depth: 0
       - uses: dagger/dagger-for-github@v8.4.1
         with:
-          version: v1.0.0-beta.32
+          version: v1.0.0-beta.34
           # On push events there is no base to diff against: lint the full
           # codebase instead of an empty diff.
           call: ci lint --default-branch ${{ github.event.pull_request.base.ref || 'main' }} --all=${{ github.event_name == 'push' }}
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: dagger/dagger-for-github@v8.4.1
         with:
-          version: v1.0.0-beta.32
+          version: v1.0.0-beta.34
           verb: check
           args: --generated=true
 
