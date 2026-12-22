@@ -13,7 +13,7 @@ jobs:
   test:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v5.1.0
+      - uses: actions/checkout@v7.0.1
       - uses: dagger/dagger-for-github@v8.4.1
         with:
           version: v1.0.0-beta.32
@@ -24,7 +24,7 @@ jobs:
     steps:
       # fetch-depth 0: MegaLinter diff mode needs the git history to diff
       # the workspace against DEFAULT_BRANCH.
-      - uses: actions/checkout@v5.1.0
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
       - uses: dagger/dagger-for-github@v8.4.1
@@ -39,7 +39,7 @@ jobs:
     steps:
       # Fails if the committed dagger codegen (cmd/, dagger.gen.go,
       # internal/) is stale relative to main.go.
-      - uses: actions/checkout@v5.1.0
+      - uses: actions/checkout@v7.0.1
       - uses: dagger/dagger-for-github@v8.4.1
         with:
           version: v1.0.0-beta.32
@@ -55,6 +55,6 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: hbelmiro/dependabot-automerge@v1.0.0
+      - uses: hbelmiro/dependabot-automerge@v1.1.0
         with:
           merge-method: squash

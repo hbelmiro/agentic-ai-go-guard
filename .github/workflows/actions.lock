@@ -4,13 +4,13 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/ci.yml':
-        - 'actions/checkout@v5.1.0'
+        - 'actions/checkout@v7.0.1'
         - 'dagger/dagger-for-github@v8.4.1'
-        - 'hbelmiro/dependabot-automerge@v1.0.0'
+        - 'hbelmiro/dependabot-automerge@v1.1.0'
 dependencies:
-    'actions/checkout@v5.1.0':
-        ref: 'v5.1.0'
-        commit: 'sha1-fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
+    'actions/checkout@v7.0.1':
+        ref: 'v7.0.1'
+        commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
     'dagger/dagger-for-github@v8.4.1':
@@ -18,8 +18,8 @@ dependencies:
         commit: 'sha1-27b130bf0f79a7f6fbbbe0fbca6760dc9bb40a77'
         owner_id: 78824383
         repo_id: 371705885
-    'hbelmiro/dependabot-automerge@v1.0.0':
-        ref: 'v1.0.0'
-        commit: 'sha1-e655324a75c5bfbb3f373a8b466a9f628b3765fa'
+    'hbelmiro/dependabot-automerge@v1.1.0':
+        ref: 'v1.1.0'
+        commit: 'sha1-79b1583cb6482adde47f3aca4ff6fdeb71a71a8b'
         owner_id: 11776454
         repo_id: 1449415052
