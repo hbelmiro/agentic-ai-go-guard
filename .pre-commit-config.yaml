@@ -1,0 +1,18 @@
+# MegaLinter native-mode hooks. Upstream ships megalinter-native-* hooks only
+# on its main branch (beta) — no release tag yet — so the local hook below
+# mirrors the official megalinter-native-incremental hook from
+# https://github.com/oxsecurity/megalinter/blob/main/.pre-commit-hooks.yaml
+# Once a tagged release includes native hooks, switch to:
+#   repo: https://github.com/oxsecurity/megalinter
+#   rev: <tag>
+#   hooks: [{id: megalinter-native-incremental}]
+repos:
+  - repo: local
+    hooks:
+      - id: megalinter-native-incremental
+        name: MegaLinter (native, changed files only)
+        entry: npx mega-linter-runner@beta --native --fix --filesonly --trust-repo-commands --env CLEAR_REPORT_FOLDER=true --env LOG_LEVEL=warning
+        language: system
+        require_serial: true
+        stages:
+          - pre-commit

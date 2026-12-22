@@ -1,0 +1,3 @@
+.megalinter-workspace/
+megalinter-reports/
+/go-guard

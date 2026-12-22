@@ -1,0 +1,33 @@
+# MegaLinter configuration
+# Docs: https://megalinter.github.io/latest/config/
+# CI runs in a container and discards the working tree, so fixes must not
+# auto-apply there: errors fail the job. The local pre-commit hook passes
+# --fix for auto-fixing instead.
+APPLY_FIXES: none
+ENABLE_LINTERS:
+  - GO_GOLANGCI_LINT
+  - SPELL_CSPELL
+  - COPYPASTE_JSCPD
+  - JSON_JSONLINT
+  - YAML_PRETTIER
+  - YAML_YAMLLINT
+# Native mode (pre-commit hook, agent runs): fast subset, no Docker.
+# One-time setup: npx mega-linter-runner@beta --install-linters --release beta
+NATIVE_LINTERS:
+  - GO_GOLANGCI_LINT
+  - SPELL_CSPELL
+  - COPYPASTE_JSCPD
+  - JSON_JSONLINT
+  - YAML_PRETTIER
+  - YAML_YAMLLINT
+# The dagger CI module lives in .dagger/modules/ci; inside the MegaLinter
+# container only explicit ./path/... patterns resolve through go.work (a bare
+# ./... matches nothing there). MegaLinter already prepends the `run`
+# subcommand; rules come from .golangci.yml.
+GO_GOLANGCI_LINT_ARGUMENTS: >-
+  ./cmd/... ./internal/... ./.dagger/modules/ci/...
+# cspell: add project/domain words to cspell.json (words array), not here.
+COPYPASTE_JSCPD_ARGUMENTS: --threshold 30
+DISABLE_ERRORS_LINTERS:
+  - YAML_PRETTIER
+  - COPYPASTE_JSCPD

@@ -1,0 +1,60 @@
+---
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v5.1.0
+      - uses: dagger/dagger-for-github@v8.4.1
+        with:
+          version: v1.0.0-beta.32
+          call: ci test
+
+  lint:
+    runs-on: ubuntu-26.04
+    steps:
+      # fetch-depth 0: MegaLinter diff mode needs the git history to diff
+      # the workspace against DEFAULT_BRANCH.
+      - uses: actions/checkout@v5.1.0
+        with:
+          fetch-depth: 0
+      - uses: dagger/dagger-for-github@v8.4.1
+        with:
+          version: v1.0.0-beta.32
+          # On push events there is no base to diff against: lint the full
+          # codebase instead of an empty diff.
+          call: ci lint --default-branch ${{ github.event.pull_request.base.ref || 'main' }} --all=${{ github.event_name == 'push' }}
+
+  codegen:
+    runs-on: ubuntu-26.04
+    steps:
+      # Fails if the committed dagger codegen (cmd/, dagger.gen.go,
+      # internal/) is stale relative to main.go.
+      - uses: actions/checkout@v5.1.0
+      - uses: dagger/dagger-for-github@v8.4.1
+        with:
+          version: v1.0.0-beta.32
+          verb: check
+          args: --generated=true
+
+  dependabot:
+    name: Dependabot Auto-merge
+    needs: [test, lint, codegen]
+    if: ${{ github.event_name == 'pull_request' && github.actor == 'dependabot[bot]' }}
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: hbelmiro/dependabot-automerge@v1.0.0
+        with:
+          merge-method: squash
